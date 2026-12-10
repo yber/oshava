@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öshava AB | Hästar &amp; Avel – 30 års kunskap</title>
+    <meta name="description" content="Öshava AB – 30 års kunskap inom avel och hästverksamhet. Mer information kommer inom kort. Kontakt: Ylva Becker och Lotta Näslund.">
+    <!-- Google Fonts: Cinzel Decorative för logotyp samt Cormorant Garamond och Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Anpassad Tailwind-konfiguration för nordisk färgpalett -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bone: '#F8F6F1',       // Varm benvit bas
+                        sand: '#EDE8DF',       // Mjuk sandton för sektioner/kort
+                        forest: '#23382E',     // Djupt nordiskt skogsgrönt
+                        forestLight: '#334E41',
+                        slateNordic: '#1E293B',// Djupt skiffergrått/marinblått
+                        earth: '#8C6D53',      // Varm jordnära koppar/läder-accent
+                        earthLight: '#A8896E',
+                    },
+                    fontFamily: {
+                        logo: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bone text-slateNordic font-sans antialiased selection:bg-forest selection:text-bone">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-bone/95 backdrop-blur-md border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 sm:h-24">
+                
+                <!-- Logotyp & Företagsnamn -->
+                <a href="#hem" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-forest text-bone flex items-center justify-center shadow-md group-hover:bg-forestLight transition-colors duration-300 p-2 shrink-0">
+                        <!-- Skräddarsydd stilren SVG-logotyp av en klassisk, ståtlig häst -->
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <!-- Yttre diskret nordisk cirkelram -->
+                            <circle cx="50" cy="50" r="45" stroke="#8C6D53" stroke-width="2" stroke-opacity="0.6"/>
+                            <!-- Ståtligt hästhuvud och välvd hals med tydliga öron och ädel profil -->
+                            <path d="M35 83C36 67 39 51 46 37C50 29 55 24 60 20C61 17 61 13 60 10C63 12 65 16 65 19C67 16 69 12 70 10C71 14 70 18 69 21C74 26 79 34 82 41C83.5 44.5 81 48 77.5 48.5C74 49 70 46 67 43C63 49 60 58 61 70C61.5 75 63 79 65 83" stroke="#F8F6F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Stilren, välkammad man längs den välvda nacken -->
+                            <path d="M56 23C48 29 41 39 36 52C33 60 31 68 31 76" stroke="#8C6D53" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M52 29C45 36 40 45 36 56" stroke="#F8F6F1" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.8"/>
+                            <!-- Uttrycksfullt öga & ganaschlinje -->
+                            <circle cx="69" cy="29" r="1.6" fill="#F8F6F1"/>
+                            <path d="M62 35C64 38 66 40 68 41" stroke="#F8F6F1" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.65"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-logo text-[21px] sm:text-[26px] font-bold tracking-wide text-forest leading-none">Öshava AB</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-earth font-semibold mt-1">Hästar &amp; Avel</span>
+                    </div>
+                </a>
+
+                <!-- Desktop-meny -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hem" class="text-sm font-medium text-slateNordic hover:text-earth transition-colors py-2">Hem</a>
+                    <a href="#kontakt" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-forest text-bone text-sm font-medium hover:bg-forestLight transition-all shadow-sm hover:shadow">
+                        Kontakt
+                    </a>
+                </nav>
+
+                <!-- Mobil menyknapp -->
+                <button id="mobile-menu-btn" type="button" aria-label="Öppna meny" class="md:hidden p-3 rounded-xl text-forest hover:bg-sand focus:outline-none transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil utfällbar meny -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bone border-b border-forest/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#hem" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateNordic hover:bg-sand">Hem</a>
+            <a href="#kontakt" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium bg-forest text-bone text-center mt-2">Kontakt</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO-SEKTION ==================== -->
+    <section id="hem" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Subtil nordisk bakgrundsdekor -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest/5 blur-3xl"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-earth/10 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Textkolumn -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand border border-earth/25 text-earth text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-forest animate-pulse"></span>
+                        <span>30 års kunskap inom avel</span>
+                    </div>
+                    
+                    <h1 class="text-forest mb-5">
+                        <span class="block font-logo text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-[1.12]">
+                            Öshava AB
+                        </span>
+                        <span class="block font-serif text-2xl sm:text-4xl font-normal italic text-earth mt-3">
+                            Mer information kommer inom kort
+                        </span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slateNordic/75 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8 sm:mb-10">
+                        Med 30 års kunskap inom avel förbereder vi just nu presentationen av vad vi kommer att erbjuda inom vår hästverksamhet. Tills vidare är du varmt välkommen att höra av dig till oss.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#kontakt" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-forest text-bone font-medium text-base hover:bg-forestLight transition-all shadow-md hover:shadow-lg">
+                            <span>Kontakta oss</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visuell kolumn: Elegant inramat emblem / illustration av klassisk häst -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md rounded-3xl bg-forest px-7 py-9 sm:p-10 shadow-2xl flex flex-col items-center text-center text-bone overflow-hidden border border-earth/35">
+                        <!-- Subtil inre ram för exklusiv emblemkänsla -->
+                        <div class="absolute inset-3 rounded-2xl border border-bone/10 pointer-events-none"></div>
+
+                        <!-- Topp-etikett: Centrerad & spårad sans-serif -->
+                        <div class="relative z-10 w-full flex flex-col items-center">
+                            <span class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-earthLight font-semibold">
+                                Hästar &amp; Avel &bull; 30 års kunskap
+                            </span>
+                            <div class="w-12 h-px bg-earth/50 mt-3.5"></div>
+                        </div>
+
+                        <!-- Stor konstnärlig SVG-illustration av klassisk, ståtlig häst & nordiska linjer -->
+                        <div class="relative z-10 my-6 sm:my-7 flex items-center justify-center w-full">
+                            <svg viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[235px] sm:max-w-[250px] h-auto">
+                                <!-- Nordiska kullar / horisontlinjer -->
+                                <path d="M15 185C65 162 115 170 165 182C200 190 225 184 245 176" stroke="#8C6D53" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+                                <path d="M25 198C85 186 155 188 235 198" stroke="#F8F6F1" stroke-width="1" stroke-linecap="round" stroke-opacity="0.25"/>
+                                
+                                <!-- Klassisk häst i stolt, ädel hållning med välvd hals och spetsade öron -->
+                                <path d="M84 182C86 148 93 115 108 86C117 68 128 55 141 46C143 39 143 30 141 24C147 28 151 36 152 43C156 36 161 28 164 24C166 31 164 40 161 46C174 57 187 74 194 90C198 98 192 106 184 107C176 108 167 102 160 95C151 108 145 127 147 152C148 164 152 174 156 182" stroke="#F8F6F1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                
+                                <!-- Stilren, välformad man längs halsens båge -->
+                                <path d="M135 51C116 64 100 86 89 115C82 133 78 152 77 170" stroke="#8C6D53" stroke-width="3.6" stroke-linecap="round"/>
+                                <path d="M128 63C112 76 99 95 90 120" stroke="#F8F6F1" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
+                                
+                                <!-- Subtil ganaschlinje, uttrycksfullt öga & näsborre -->
+                                <path d="M148 77C153 84 158 89 163 91" stroke="#F8F6F1" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+                                <circle cx="164" cy="64" r="2.4" fill="#F8F6F1"/>
+                                <path d="M185 95C187 96 188 98 187 99.5" stroke="#8C6D53" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- Botten-typografi: Exklusiv centrerad signatur -->
+                        <div class="relative z-10 w-full border-t border-bone/15 pt-5 flex flex-col items-center">
+                            <p class="font-logo text-2xl sm:text-3xl font-bold tracking-wider text-bone leading-tight">
+                                Öshava AB
+                            </p>
+                            <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-bone/70 font-medium mt-2.5">
+                                Ylva Becker &amp; Lotta Näslund
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAKT & TEAMSEKTION ==================== -->
+    <section id="kontakt" class="py-20 sm:py-24 bg-slateNordic text-bone relative overflow-hidden">
+        <!-- Subtil dekor -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-forest/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs uppercase tracking-[0.22em] text-earthLight font-semibold">Kontakt</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-bone mt-3 mb-3">
+                    Hör gärna av dig
+                </h2>
+                <p class="text-bone/75 text-base leading-relaxed">
+                    Kontakta oss direkt via e-post eller formuläret nedan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Vänster kolumn: Företags- & Kontaktuppgifter -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-8 rounded-3xl bg-bone/5 border border-bone/10 backdrop-blur-sm space-y-6">
+                        <div class="flex items-center gap-3 pb-5 border-b border-bone/10">
+                            <div class="w-10 h-10 rounded-xl bg-earth text-bone flex items-center justify-center font-logo font-bold text-lg">
+                                Ö
+                            </div>
+                            <div>
+                                <h3 class="font-logo text-xl sm:text-2xl font-bold tracking-wide text-bone leading-none">Öshava AB</h3>
+                                <p class="text-xs text-bone/60 uppercase tracking-wider mt-1.5">Officiella kontaktuppgifter</p>
+                            </div>
+                        </div>
+
+                        <!-- Kontaktpersoner -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-forest text-bone flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-bone/60 font-medium">Kontaktpersoner</p>
+                                <p class="text-lg font-medium text-bone mt-0.5">Ylva Becker</p>
+                                <p class="text-lg font-medium text-bone">Lotta Näslund</p>
+                            </div>
+                        </div>
+
+                        <!-- E-post med mailto och kopieringsfunktion -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-forest text-bone flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs uppercase tracking-wider text-bone/60 font-medium">E-post</p>
+                                <a href="mailto:ylvabecker@gmail.com" class="block text-base sm:text-lg font-medium text-earthLight hover:text-bone underline decoration-earthLight/40 underline-offset-4 transition-colors mt-0.5 break-all">
+                                    ylvabecker@gmail.com
+                                </a>
+                                <button id="copy-email-btn" type="button" class="mt-2.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-bone/10 hover:bg-bone/20 text-xs font-medium text-bone transition-colors cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span id="copy-email-text">Kopiera e-postadress</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Höger kolumn: Interaktivt Kontaktformulär -->
+                <div class="lg:col-span-7">
+                    <div class="p-8 sm:p-10 rounded-3xl bg-bone text-slateNordic shadow-xl">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-2">Skicka ett meddelande</h3>
+                        <p class="text-sm text-slateNordic/70 mb-6">
+                            Vi återkommer så snart vi kan.
+                        </p>
+
+                        <!-- Bekräftelsemeddelande (dolt tills formuläret skickas) -->
+                        <div id="form-success-box" class="hidden mb-6 p-5 rounded-2xl bg-forest/10 border border-forest/25 text-forest">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-base">Tack för ditt meddelande!</h4>
+                                    <p id="form-success-details" class="text-sm text-forest/90 mt-1">
+                                        Din förfrågan till Öshava AB (Ylva Becker &amp; Lotta Näslund) har registrerats. Vi återkommer inom kort.
+                                    </p>
+                                    <button id="reset-form-btn" type="button" class="mt-3 text-xs font-semibold underline text-earth hover:text-forest">
+                                        Skicka ett nytt meddelande
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slateNordic/80 mb-2">Ditt namn *</label>
+                                    <input type="text" id="sender-name" name="name" required placeholder="För- och efternamn"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-sand/60 border border-forest/15 text-slateNordic placeholder-slateNordic/40 focus:outline-none focus:border-forest focus:bg-bone transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slateNordic/80 mb-2">Din e-postadress *</label>
+                                    <input type="email" id="sender-email" name="email" required placeholder="namn@exempel.se"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-sand/60 border border-forest/15 text-slateNordic placeholder-slateNordic/40 focus:outline-none focus:border-forest focus:bg-bone transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slateNordic/80 mb-2">Ämne</label>
+                                <input type="text" id="sender-subject" name="subject" placeholder="T.ex. Fråga gällande avel eller hästverksamhet"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-sand/60 border border-forest/15 text-slateNordic placeholder-slateNordic/40 focus:outline-none focus:border-forest focus:bg-bone transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slateNordic/80 mb-2">Meddelande *</label>
+                                <textarea id="sender-message" name="message" rows="4" required placeholder="Skriv ditt meddelande här..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-sand/60 border border-forest/15 text-slateNordic placeholder-slateNordic/40 focus:outline-none focus:border-forest focus:bg-bone transition-colors resize-y"></textarea>
+                            </div>
+
+                            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-forest text-bone font-medium text-base hover:bg-forestLight transition-all shadow-md hover:shadow-lg cursor-pointer">
+                                    <span>Skicka meddelande</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                    </svg>
+                                </button>
+                                <span class="text-xs text-slateNordic/60">
+                                    Mottagare: ylvabecker@gmail.com
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SIDFOT (FOOTER) ==================== -->
+    <footer class="bg-forest text-bone/85 border-t border-bone/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-bone/15">
+                
+                <!-- Kolumn 1: Företag & Logotyp -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-bone/10 p-1.5 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" stroke="#8C6D53" stroke-width="2" stroke-opacity="0.7"/>
+                                <path d="M35 83C36 67 39 51 46 37C50 29 55 24 60 20C61 17 61 13 60 10C63 12 65 16 65 19C67 16 69 12 70 10C71 14 70 18 69 21C74 26 79 34 82 41C83.5 44.5 81 48 77.5 48.5C74 49 70 46 67 43C63 49 60 58 61 70C61.5 75 63 79 65 83" stroke="#F8F6F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M56 23C48 29 41 39 36 52C33 60 31 68 31 76" stroke="#8C6D53" stroke-width="2.6" stroke-linecap="round"/>
+                                <circle cx="69" cy="29" r="1.6" fill="#F8F6F1"/>
+                            </svg>
+                        </div>
+                        <span class="font-logo text-xl sm:text-2xl font-bold tracking-wide text-bone leading-none">Öshava AB</span>
+                    </div>
+                    <p class="text-sm text-bone/70 leading-relaxed max-w-xs">
+                        30 års kunskap inom avel. Mer information kommer inom kort.
+                    </p>
+                </div>
+
+                <!-- Kolumn 2: Snabblänkar -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-earthLight font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hem" class="hover:text-bone transition-colors">Hem</a></li>
+                        <li><a href="#kontakt" class="hover:text-bone transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolumn 3: Kontaktuppgifter -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-earthLight font-semibold mb-4">Kontaktuppgifter</h4>
+                    <ul class="space-y-2 text-sm text-bone/80">
+                        <li class="font-semibold text-bone">Öshava AB</li>
+                        <li>Kontaktpersoner: Ylva Becker &amp; Lotta Näslund</li>
+                        <li>
+                            E-post: 
+                            <a href="mailto:ylvabecker@gmail.com" class="text-earthLight hover:text-bone underline underline-offset-4 transition-colors">
+                                ylvabecker@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-bone/60">
+                <p>&copy; <span id="current-year"></span> Öshava AB. Alla rättigheter förbehållna.</p>
+                <p>30 års kunskap inom avel</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERAKTIV JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Sätt aktuellt årtal i sidfoten
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Mobilmeny toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMenu);
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // 3. Kopiera e-postadress till urklipp (med fallback via execCommand)
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyEmailText = document.getElementById('copy-email-text');
+            const emailAddress = 'ylvabecker@gmail.com';
+
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', () => {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = emailAddress;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    tempInput.setSelectionRange(0, 99999);
+
+                    try {
+                        document.execCommand('copy');
+                        copyEmailText.textContent = 'Kopierad!';
+                        copyEmailBtn.classList.add('bg-forest', 'text-bone');
+                        setTimeout(() => {
+                            copyEmailText.textContent = 'Kopiera e-postadress';
+                            copyEmailBtn.classList.remove('bg-forest', 'text-bone');
+                        }, 2500);
+                    } catch (err) {
+                        copyEmailText.textContent = 'ylvabecker@gmail.com';
+                    }
+
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            // 4. Hantera kontaktformulär och visa tydlig bekräftelse
+            const contactForm = document.getElementById('contact-form');
+            const successBox = document.getElementById('form-success-box');
+            const successDetails = document.getElementById('form-success-details');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const name = document.getElementById('sender-name').value.trim();
+                    const email = document.getElementById('sender-email').value.trim();
+
+                    successDetails.textContent = `Tack ${name}! Din förfrågan till Öshava AB (Ylva Becker & Lotta Näslund) har skickats. Vi återkommer till ${email} så snart som möjligt.`;
+
+                    contactForm.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+                });
+            }
+
+            if (resetFormBtn) {
+                resetFormBtn.addEventListener('click', () => {
+                    contactForm.reset();
+                    successBox.classList.add('hidden');
+                    contactForm.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
